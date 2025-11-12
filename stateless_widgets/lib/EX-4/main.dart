@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-// Enum for weather type with title + asset image
 enum WeatherType {
   sunny(title: 'Sunny', imagePath: 'assets/ex4/sunny.png'),
   cloudy(title: 'Cloudy', imagePath: 'assets/ex4/cloudy.png'),
