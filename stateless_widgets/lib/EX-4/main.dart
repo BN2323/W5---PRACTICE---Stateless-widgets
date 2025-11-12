@@ -155,6 +155,13 @@ class WeatherCard extends StatelessWidget {
                       ],
                     ),
                   ),
+                  Text(
+                    "${current.toStringAsFixed(1)}°C",
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold),
+                  ),
                 ],
                 
               ),
