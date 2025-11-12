@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 AppBar appBar(String title){
   return AppBar(
-    backgroundColor: Colors.blue[100],
+    backgroundColor: const Color.fromARGB(255, 55, 165, 255),
     title: Text(
       title,
       style: TextStyle(

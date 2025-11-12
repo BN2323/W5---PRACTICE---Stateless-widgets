@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:stateless_widgets/appBar.dart';
 
 enum WeatherType {
   sunny(title: 'Sunny', imagePath: 'assets/ex4/sunny.png'),
@@ -20,7 +21,6 @@ class EX4 extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Weather App',
-      theme: ThemeData.dark(),
       home: const WeatherScreen(),
     );
   }
@@ -32,10 +32,7 @@ class WeatherScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Weather Forecast"),
-        centerTitle: true,
-      ),
+      appBar: appBar('Weather Forecast'),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: const [
@@ -45,7 +42,7 @@ class WeatherScreen extends StatelessWidget {
             min: 10,
             max: 30,
             weatherType: WeatherType.sunny,
-            colors: [Colors.orange, Colors.deepOrange],
+            colors: [Colors.purple, Colors.deepPurple],
           ),
           SizedBox(height: 20),
           WeatherCard(
@@ -54,25 +51,25 @@ class WeatherScreen extends StatelessWidget {
             min: 10,
             max: 40,
             weatherType: WeatherType.cloudy,
-            colors: [Colors.blue, Colors.lightBlueAccent],
+            colors: [Colors.greenAccent, Colors.green],
           ),
           SizedBox(height: 20),
           WeatherCard(
             city: "Rome",
-            current: 18.5,
-            min: 5,
-            max: 28,
+            current: 45.2,
+            min: 10,
+            max: 40,
             weatherType: WeatherType.sunny,
-            colors: [Colors.purple, Colors.deepPurple],
+            colors: [Colors.pinkAccent, Colors.pink],
           ),
           SizedBox(height: 20),
           WeatherCard(
             city: "Toulouse",
-            current: 18.5,
-            min: 5,
-            max: 28,
+            current: 45.2,
+            min: 10,
+            max: 40,
             weatherType: WeatherType.sunnyCloudy,
-            colors: [Colors.purple, Colors.deepPurple],
+            colors: [Colors.orange, Colors.deepOrange],
           ),
         ],
       ),
@@ -110,6 +107,7 @@ class WeatherCard extends StatelessWidget {
         child: Stack(
           children: [
             Container(
+              constraints: const BoxConstraints(minHeight: 120),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: colors,
@@ -119,6 +117,7 @@ class WeatherCard extends StatelessWidget {
               ),
               padding: const EdgeInsets.all(16),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CircleAvatar(
                     radius: 30,
@@ -135,6 +134,7 @@ class WeatherCard extends StatelessWidget {
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
@@ -168,7 +168,7 @@ class WeatherCard extends StatelessWidget {
             ),
             Positioned(
               right: -40,
-              bottom: -70,
+              bottom: -20,
               child: Container(
                 width: 180,
                 height: 180,
